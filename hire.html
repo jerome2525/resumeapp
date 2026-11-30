@@ -146,6 +146,8 @@
         const CONFIG = {
             BOOKING_URL: "https://calendly.com/emorej-enela/project-call-30-min?utm_source=website&utm_medium=hire_page",
             CONTACT_EMAIL: "emorej.enela@gmail.com",
+            FACEBOOK_URL: "https://www.facebook.com/jerome.anyayahan/",
+            TIKTOK_URL: "https://www.tiktok.com/@jd_fitness25",
             LINKEDIN_URL: "https://www.linkedin.com/in/jerome-anyayahan-6b898665/",
             PRICES: {
                 mcp: "From $2,500",
@@ -201,6 +203,7 @@
                     <p><span class="label">For:</span> Founders and fitness/coaching brands.</p>
                     <p><span class="label">What you get:</span> A production iOS/web app with AI features, auth, database, and payments, built and launched.</p>
                     <p class="proof"><span class="label">Proof:</span> <a href="https://apps.apple.com/us/app/roxcircle/id6831028973" target="_blank" rel="noopener">Roxcircle</a> (live on the App Store) and <a href="https://groupfound.com" target="_blank" rel="noopener">Groupfound</a> (an AI-matched founder networking app, pre-launch).</p>
+                    <p class="proof-note">I also train and compete in CrossFit and create fitness content for about 150K followers on <a data-facebook href="https://www.facebook.com/jerome.anyayahan/" target="_blank" rel="noopener noreferrer">Facebook</a> and <a data-tiktok href="https://www.tiktok.com/@jd_fitness25" target="_blank" rel="noopener noreferrer">TikTok</a>, so I build for athletes and coaches as someone who uses these apps.</p>
                     <p class="price" data-price="mvp">From $6,000</p>
                 </article>
             </div>
@@ -254,6 +257,8 @@
                 a.setAttribute("href", "mailto:" + CONFIG.CONTACT_EMAIL);
                 a.textContent = CONFIG.CONTACT_EMAIL;
             });
+            document.querySelectorAll("[data-facebook]").forEach(function (a) { a.setAttribute("href", CONFIG.FACEBOOK_URL); });
+            document.querySelectorAll("[data-tiktok]").forEach(function (a) { a.setAttribute("href", CONFIG.TIKTOK_URL); });
             document.querySelectorAll("[data-linkedin]").forEach(function (a) {
                 a.setAttribute("href", CONFIG.LINKEDIN_URL);
             });
