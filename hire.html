@@ -33,9 +33,7 @@
         a { color: #0a58ca; }
         a:hover { color: #063d8c; }
 
-        .site-link { font-size: 14px; margin-bottom: 36px; }
-        .site-link a { color: #444; text-decoration: none; }
-        .site-link a:hover { color: #000; text-decoration: underline; }
+        .site-link { font-size: 14px; margin-bottom: 36px; color: #444; }
 
         h1 {
             font-size: 34px;
@@ -90,6 +88,7 @@
         .card p { font-size: 15px; }
         .label { font-weight: 600; color: #000; }
         .proof { font-size: 14px; color: #444; border-top: 1px solid #eee; padding-top: 10px; margin-top: auto; }
+        .proof-note { font-size: 14px; color: #444; }
         .price { font-size: 15px; font-weight: 600; color: #000; }
 
         .steps { list-style: none; display: grid; grid-template-columns: 1fr; gap: 16px; counter-reset: step; }
@@ -145,7 +144,7 @@
     <script>
         // ===== EDIT THESE VALUES (no layout changes needed) =====
         const CONFIG = {
-            BOOKING_URL: "",                          // paste your Calendly link here
+            BOOKING_URL: "https://calendly.com/emorej-enela/project-call-30-min?utm_source=website&utm_medium=hire_page",
             CONTACT_EMAIL: "emorej.enela@gmail.com",
             LINKEDIN_URL: "https://www.linkedin.com/in/jerome-anyayahan-6b898665/",
             PRICES: {
@@ -158,7 +157,7 @@
     </script>
 
     <main class="container">
-        <p class="site-link"><a href="/">&larr; Jerome Anyayahan</a></p>
+        <p class="site-link">Jerome Anyayahan</p>
 
         <section class="hero" style="margin-top:0">
             <h1>I build AI tools and apps that actually ship.</h1>
@@ -177,6 +176,7 @@
                     <p><span class="label">For:</span> SaaS companies and agencies that want their platform usable inside Claude and other AI assistants.</p>
                     <p><span class="label">What you get:</span> A secure OAuth 2.1 MCP server that connects your tool's API to AI assistants, deployed and documented.</p>
                     <p class="proof"><span class="label">Proof:</span> I built and shipped MCP bridges for GoHighLevel and ManyChat.</p>
+                    <p class="proof-note">Built for a client, so the code is private &mdash; happy to walk you through how it works on a call.</p>
                     <p class="price" data-price="mcp">From $2,500</p>
                 </article>
 
@@ -248,7 +248,7 @@
             var bookHref = CONFIG.BOOKING_URL ? CONFIG.BOOKING_URL : fallback;
             document.querySelectorAll("[data-book]").forEach(function (a) {
                 a.setAttribute("href", bookHref);
-                if (CONFIG.BOOKING_URL) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+                if (CONFIG.BOOKING_URL) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); }
             });
             document.querySelectorAll("[data-email]").forEach(function (a) {
                 a.setAttribute("href", "mailto:" + CONFIG.CONTACT_EMAIL);
