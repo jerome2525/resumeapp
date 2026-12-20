@@ -302,10 +302,11 @@
             transform: translateY(1px);
         }
 
-        .intro-video { text-align: center; margin: 20px 0 8px; }
-        .intro-video video { width: 100%; max-width: 280px; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+        .intro-video { float: right; width: 200px; margin: 4px 0 12px 20px; text-align: center; }
+        .intro-video video { width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
         .intro-video .cap { font-size: 0.85em; color: #666; margin-top: 8px; }
         @media print { .intro-video { display: none; } }
+        @media (max-width: 600px) { .intro-video { float: none; width: 100%; max-width: 260px; margin: 0 auto 16px; } }
         @media print {
             @page {
                 margin: 14mm 12mm;
@@ -388,17 +389,17 @@
             </div>
         </header>
 
-        <div class="intro-video">
-            <video controls playsinline preload="none" poster="assets/intro-poster.jpg" aria-label="Short video introduction from Jerome Anyayahan">
-                <source src="assets/intro.mp4" type="video/mp4">
-            </video>
-            <div class="cap">Quick intro, 90 seconds</div>
-        </div>
         
 
         <section>
             <h2>Profile</h2>
             <div class="profile">
+                <div class="intro-video">
+                    <video controls playsinline preload="none" poster="assets/intro-poster.jpg" aria-label="Short video introduction from Jerome Anyayahan">
+                        <source src="assets/intro.mp4" type="video/mp4">
+                    </video>
+                    <div class="cap">Quick intro, 90 seconds</div>
+                </div>
                 <p><strong>AI engineer with <span id="years-exp">10</span>+ years of software engineering</strong> (Python, TypeScript, Next.js, React Native, Supabase) who ships production AI products end to end. Recent work: two iOS apps built solo on React Native and Supabase - Roxcircle (HYROX training with server-side AI workout generation, live on the App Store) and Groupfound (circles, introductions and an AI guide, live on the App Store) - plus a multi-tenant AI cold-email engine and OAuth 2.1-secured MCP connectors for Claude.</p>
                 <p>I own the architecture, data model and business logic, direct Claude Code agents to build it, and review everything that ships: spec first, tests and QA gates, security and row-level isolation by default. A decade of writing code by hand, including government-secured Python systems, is what lets me tell when AI output is right and when it quietly isn't.</p>
                 <p><strong>Looking for AI engineering roles on product teams</strong> where judgment and shipping speed matter. In my first 30 days I map the business logic, ship one small end-to-end slice behind a spec and tests, and set up the review and QA conventions the team's AI-assisted output runs on.</p>
