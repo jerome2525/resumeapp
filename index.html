@@ -302,6 +302,9 @@
             transform: translateY(1px);
         }
 
+        .freelance-link { margin-top: 12px; }
+        @media print { .freelance-link { display: none; } }
+        .availability { font-size: 0.95em; margin: 6px 0 12px; }
         .intro-video { float: right; width: 200px; margin: 4px 0 12px 20px; text-align: center; }
         .intro-video video { width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
         .intro-video .cap { font-size: 0.85em; color: #666; margin-top: 8px; }
@@ -378,13 +381,12 @@
     <div class="container">
         <header>
             <h1>Jerome Anyayahan</h1>
-            <div class="tagline">AI Engineer &middot; MCP &amp; Agentic Systems &middot; Founder</div>
+            <div class="tagline">Senior AI Engineer &middot; 10+ yrs &middot; MCP &amp; Agentic Systems</div>
+            <div class="availability">Open to full-time or long-term contract AI engineering roles. Remote, US/EU/AU hours OK.</div>
             <div class="contact">
                 <span>639150176020</span>
                 <span><a href="mailto:jerome@jeromeanyayahan.com">jerome@jeromeanyayahan.com</a></span>
                 <span><a href="https://www.linkedin.com/in/jerome-anyayahan-6b898665/" target="_blank">LinkedIn</a></span>
-                <span><a href="https://www.facebook.com/jerome.anyayahan/" target="_blank">Facebook</a></span>
-                <span><a href="https://www.tiktok.com/@jd_fitness25" target="_blank">TikTok</a></span>
                 <span><a href="https://www.onlinejobs.ph/jobseekers/info/108054" target="_blank">OnlineJobs.ph</a></span>
             </div>
         </header>
@@ -400,9 +402,11 @@
                     </video>
                     <div class="cap">Quick intro, 90 seconds</div>
                 </div>
-                <p><strong>AI engineer with <span id="years-exp">10</span>+ years of software engineering</strong> (Python, TypeScript, Next.js, React Native, Supabase) who ships production AI products end to end. Recent work: two iOS apps built solo on React Native and Supabase - Roxcircle (HYROX training with server-side AI workout generation, live on the App Store) and Groupfound (circles, introductions and an AI guide, live on the App Store) - plus a multi-tenant AI cold-email engine and OAuth 2.1-secured MCP connectors for Claude.</p>
-                <p>I own the architecture, data model and business logic, direct Claude Code agents to build it, and review everything that ships: spec first, tests and QA gates, security and row-level isolation by default. A decade of writing code by hand, including government-secured Python systems, is what lets me tell when AI output is right and when it quietly isn't.</p>
-                <p><strong>Looking for AI engineering roles on product teams</strong> where judgment and shipping speed matter. In my first 30 days I map the business logic, ship one small end-to-end slice behind a spec and tests, and set up the review and QA conventions the team's AI-assisted output runs on.</p>
+                <ul>
+                    <li><strong>Shipped 2 iOS apps solo</strong> - Roxcircle and Groupfound, both live on the App Store, built on React Native and Supabase.</li>
+                    <li><strong>Production LLM cost control:</strong> model routing, prompt caching, per-user usage caps and a usage dashboard.</li>
+                    <li><strong>OAuth 2.1 MCP connectors</strong> for GoHighLevel and ManyChat, usable from Claude.</li>
+                </ul>
             </div>
         </section>
 
@@ -589,13 +593,24 @@
                     <div class="item-title">Senior Python Engineer / Solution Architect</div>
                     <div class="item-date">2017 - 2024</div>
                 </div>
-                <div class="item-subtitle">Private Clients & Government Secured Projects | Boston MA</div>
+                <div class="item-subtitle">[Employer name] (NDA) - Private Clients & Government Secured Projects | Boston MA</div>
                 <ul>
                     <li>Built secure, scalable backends and APIs for private and government-secured projects, handling sensitive data under strict compliance and confidentiality requirements</li>
                     <li>Architected a TestComplete-based automation framework for testing and QA, and a modular client-tailored framework that improved code reuse and cut development time</li>
                     <li>Led a financial dashboard web app (Python, Flask, htmx) on the MYOB API: invoices, orders and predictive financial insights, including data from subsidiary company "Purific"</li>
                     <li>Built call-tracking analytics with Pipedrive and a VoIP API: daily, weekly and monthly call volumes, per-caller breakdowns and trend analysis</li>
                     <li>Worked with designers, project managers and multidisciplinary teams to deliver mission-critical applications on time in high-stakes environments</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <div class="item-title">[Job title]</div>
+                    <div class="item-date">2010 - 2017</div>
+                </div>
+                <div class="item-subtitle">[Employer] | [Location]</div>
+                <ul>
+                    <li>[Add highlights]</li>
                 </ul>
             </div>
 
@@ -610,6 +625,8 @@
                 </ul>
                 <div class="tech-stack">Tech Stack: Next.js, Supabase, AI APIs</div>
             </div>
+
+            <p class="freelance-link"><a href="/hire">Freelance &amp; projects &rarr;</a></p>
         </section>
 
         <section>
@@ -631,12 +648,8 @@
             </div>
         </section>
 
-        <footer class="site-footer"><a href="/hire">Freelance &amp; projects</a></footer>
+        <footer class="site-footer"><a href="https://www.facebook.com/jerome.anyayahan/" target="_blank">Facebook</a> &middot; <a href="https://www.tiktok.com/@jd_fitness25" target="_blank">TikTok</a></footer>
     </div>
-    <script>
-        // Years of experience, counted from 2015 - updates automatically each year.
-        document.getElementById('years-exp').textContent = new Date().getFullYear() - 2015;
-    </script>
 </body>
 </html>
 
