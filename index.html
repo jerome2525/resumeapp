@@ -436,24 +436,6 @@
 
             <div class="item">
                 <div class="item-header">
-                    <div class="item-title">Roxcircle - HYROX Training &amp; Community App (iOS, live on the App Store)</div>
-                </div>
-                <div class="item-subtitle"><a class="app-link" href="https://apps.apple.com/us/app/roxcircle/id6831028973" target="_blank">apps.apple.com/us/app/roxcircle/id6831028973</a> - owned product: training companion and community for HYROX athletes, coaches, gyms and brands</div>
-                <div class="tech-stack">Tech Stack: React Native, Expo, TypeScript, Supabase (Postgres + Auth + Storage + Edge Functions + RLS), OpenAI GPT-4.1, RevenueCat, TanStack Query, Zustand, EAS</div>
-                <ul>
-                    <li>Built solo and shipped to the App Store: athletes log a session in three taps, generate AI workouts scaled to their HYROX division, and train with their gym or coach - about 280 commits over roughly six months</li>
-                    <li>One codebase, four roles (athlete, coach, gym, brand): tab structure and permissions are driven by a single profile model, with admin approval for coaches, gyms and brands that lets them into the app in a limited pending state instead of blocking sign-up</li>
-                    <li>Workout engine: manual builder, AI generation and coach assignment all produce one workout object, and a runtime plays each format as prescribed (for-time, circuit, AMRAP, intervals, timed rotations, to-failure, power-quality)</li>
-                    <li>AI generation runs in a Supabase Edge Function so keys stay server-side; the model is only given valid exercise slugs from the app-managed library, with output constrained by training methodology, division loads and race-pace goals, so it cannot invent exercises</li>
-                    <li>Fidelity process: transcribed official HYROX training PDFs against a written format catalog and rubric, with fidelity reports showing ~57 of 60 Pro sessions already mapped to built formats and gaps flagged before ingesting</li>
-                    <li>Decision and trade-off: direct-to-Supabase with RLS and no custom backend - one person can run it, at the cost of putting business logic in Edge Functions and database RPCs, so those had to be tested and reviewed more carefully</li>
-                    <li>Hard problems solved: feed stuck on a spinner after the app sat in the background (fixed with request timeouts and a foreground auth refresh), a sign-out push-token leak, and permanent account deletion that revokes the Sign in with Apple token, as the App Store requires</li>
-                    <li>Production setup: RevenueCat subscriptions with a webhook Edge Function, push notification functions, block / report moderation, Jest tests and E2E flows</li>
-                </ul>
-                <div class="outcome">Outcome: Shipped to the Apple App Store - a multi-role iOS product with an AI coaching layer, built solo on a Supabase-only architecture using Claude Code workflows.</div>
-            </div>
-            <div class="item">
-                <div class="item-header">
                     <div class="item-title">Groupfound - Circles, Introductions &amp; AI Guide Networking App (iOS, live on the App Store)</div>
                 </div>
                 <div class="item-subtitle"><a class="app-link" href="https://apps.apple.com/us/app/groupfound/id6762590592" target="_blank">apps.apple.com/us/app/groupfound/id6762590592</a> | <a href="https://groupfound.com/" target="_blank">groupfound.com</a></div>
@@ -469,6 +451,24 @@
                     <li>Release engineering: Sign in with Apple, Google OAuth and email auth (PKCE), Sentry crash reporting, EAS builds with a TestFlight process, 54 test files and E2E flows</li>
                 </ul>
                 <div class="outcome">Outcome: A production-quality iOS app, built end to end with Claude Code spec-first workflows on a Supabase-only architecture, shipped to the Apple App Store (Social Networking, free) with circles, introductions, chat, discovery on a map, and the Mirror AI guide.</div>
+            </div>
+            <div class="item">
+                <div class="item-header">
+                    <div class="item-title">Roxcircle - HYROX Training &amp; Community App (iOS, live on the App Store)</div>
+                </div>
+                <div class="item-subtitle"><a class="app-link" href="https://apps.apple.com/us/app/roxcircle/id6831028973" target="_blank">apps.apple.com/us/app/roxcircle/id6831028973</a> - owned product: training companion and community for HYROX athletes, coaches, gyms and brands</div>
+                <div class="tech-stack">Tech Stack: React Native, Expo, TypeScript, Supabase (Postgres + Auth + Storage + Edge Functions + RLS), OpenAI GPT-4.1, RevenueCat, TanStack Query, Zustand, EAS</div>
+                <ul>
+                    <li>Built solo and shipped to the App Store: athletes log a session in three taps, generate AI workouts scaled to their HYROX division, and train with their gym or coach - about 280 commits over roughly six months</li>
+                    <li>One codebase, four roles (athlete, coach, gym, brand): tab structure and permissions are driven by a single profile model, with admin approval for coaches, gyms and brands that lets them into the app in a limited pending state instead of blocking sign-up</li>
+                    <li>Workout engine: manual builder, AI generation and coach assignment all produce one workout object, and a runtime plays each format as prescribed (for-time, circuit, AMRAP, intervals, timed rotations, to-failure, power-quality)</li>
+                    <li>AI generation runs in a Supabase Edge Function so keys stay server-side; the model is only given valid exercise slugs from the app-managed library, with output constrained by training methodology, division loads and race-pace goals, so it cannot invent exercises</li>
+                    <li>Fidelity process: transcribed official HYROX training PDFs against a written format catalog and rubric, with fidelity reports showing ~57 of 60 Pro sessions already mapped to built formats and gaps flagged before ingesting</li>
+                    <li>Decision and trade-off: direct-to-Supabase with RLS and no custom backend - one person can run it, at the cost of putting business logic in Edge Functions and database RPCs, so those had to be tested and reviewed more carefully</li>
+                    <li>Hard problems solved: feed stuck on a spinner after the app sat in the background (fixed with request timeouts and a foreground auth refresh), a sign-out push-token leak, and permanent account deletion that revokes the Sign in with Apple token, as the App Store requires</li>
+                    <li>Production setup: RevenueCat subscriptions with a webhook Edge Function, push notification functions, block / report moderation, Jest tests and E2E flows</li>
+                </ul>
+                <div class="outcome">Outcome: Shipped to the Apple App Store - a multi-role iOS product with an AI coaching layer, built solo on a Supabase-only architecture using Claude Code workflows.</div>
             </div>
             <div class="item">
                 <div class="item-header">
