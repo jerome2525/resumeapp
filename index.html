@@ -43,7 +43,7 @@
       "knowsAbout": [
         "Claude Code", "AI Agent Orchestration", "MCP Server Development",
         "System Architecture", "Next.js", "React", "React Native", "TypeScript",
-        "Supabase", "PostgreSQL", "Expo", "iOS App Development", "Python", "FastAPI", "Django",
+        "Supabase", "PostgreSQL", "Expo", "iOS App Development", "Swift", "Node.js", "MongoDB", "Twilio", "Python", "FastAPI", "Django",
         "OAuth 2.1", "Retrieval-Augmented Generation", "Knowledge-Base Grounding", "Prompt Engineering",
         "Product Strategy", "Business Logic Modeling"
       ],
@@ -430,16 +430,16 @@
                 <div class="item-header">
                     <div class="item-title">Groupfound - Circles, Introductions &amp; AI Guide Networking App (iOS, live on the App Store)</div>
                 </div>
-                <div class="item-subtitle"><a class="app-link" href="https://apps.apple.com/us/app/groupfound/id6762590592" target="_blank">apps.apple.com/us/app/groupfound/id6762590592</a> | <a href="https://groupfound.com/" target="_blank">groupfound.com</a></div>
+                <div class="item-subtitle"><a class="app-link" href="https://apps.apple.com/us/app/groupfound/id6762590592" target="_blank">apps.apple.com/us/app/groupfound/id6762590592</a> | <a href="https://groupfound.com/" target="_blank">groupfound.com</a> - AI engineering and forward deployed work with the founding team</div>
                 <div class="tech-stack">Tech Stack: React Native, Expo, TypeScript, Supabase (Postgres + Auth + Storage + Realtime + Edge Functions + pg_cron + RLS), Claude API, TanStack Query, Sentry, EAS</div>
                 <ul>
-                    <li>As co-founder and lead engineer, designed and built the product end to end - a social platform for founders, creators and operators that matches members by goals and complementary skills - about 1,300 commits over roughly eight months, reaching iOS build 27</li>
-                    <li>Mirror AI: a Claude-powered assistant that interviews each member during onboarding, builds a structured profile via tool calling, and feeds a semantic concept taxonomy that powers weighted, explainable matchmaking ("why this match")</li>
+                    <li>Forward deployed role as co-founder and lead engineer: worked directly with the founding team to turn product goals into shipped AI features - a social platform for founders, creators and operators that matches members by goals and complementary skills - leading a small team through about 1,300 commits over roughly eight months</li>
+                    <li>AI agent (Mirror AI): a Claude-powered assistant that interviews each member during onboarding, builds a structured profile via tool calling, and feeds a semantic concept taxonomy that powers weighted, explainable matchmaking ("why this match")</li>
+                    <li>AI cost control: Sonnet for chat and the cheaper Haiku for background summarization, prompt caching on the system and profile context, capped output tokens, a per-user daily cap, and token-usage tracking with an admin dashboard that alerts when 30% of active users hit the cap</li>
                     <li>Decision and trade-off: direct-to-Supabase with no custom backend, so security rests on RLS in every table and on careful review of every migration and RPC; 223 version-controlled SQL migrations keep the schema reviewable</li>
                     <li>Security audit: closed 13 findings, including revoking client SELECT on profile latitude/longitude and replacing it with owner-only SECURITY DEFINER RPCs, since a single protected column in a select made PostgREST reject the entire row</li>
                     <li>Hard problems solved: an ON CONFLICT bug rolling back comment inserts (fixed with the partial-unique-index form), duplicate post-view errors, and a require cycle between post components</li>
                     <li>Server-side automation: 24 Supabase Edge Functions plus Postgres triggers and pg_cron for push notifications, AI-generated intro copy, circle suggestions, geocoding and Mirror nudges</li>
-                    <li>AI cost control: Sonnet for chat and the cheaper Haiku for background summarization, prompt caching on the system and profile context, capped output tokens, a per-user daily cap, and token-usage tracking with an admin dashboard that alerts when 30% of active users hit the cap</li>
                     <li>Release engineering: Sign in with Apple, Google OAuth and email auth (PKCE), Sentry crash reporting, EAS builds with a TestFlight process, 54 test files and E2E flows</li>
                 </ul>
                 <div class="outcome">Outcome: A production-quality iOS app, built end to end with Claude Code spec-first workflows on a Supabase-only architecture, shipped to the Apple App Store (Social Networking, free) with circles, introductions, chat, discovery on a map, and the Mirror AI guide.</div>
@@ -448,14 +448,15 @@
                 <div class="item-header">
                     <div class="item-title">Roxcircle - HYROX Training &amp; Community App (iOS, live on the App Store)</div>
                 </div>
-                <div class="item-subtitle"><a class="app-link" href="https://apps.apple.com/us/app/roxcircle/id6831028973" target="_blank">apps.apple.com/us/app/roxcircle/id6831028973</a> | <a href="https://roxcircle.app/" target="_blank">roxcircle.app</a> - owned product: training companion and community for HYROX athletes, coaches, gyms and brands</div>
+                <div class="item-subtitle"><a class="app-link" href="https://apps.apple.com/us/app/roxcircle/id6831028973" target="_blank">apps.apple.com/us/app/roxcircle/id6831028973</a> | <a href="https://roxcircle.app/" target="_blank">roxcircle.app</a> - AI engineering on my own product: training companion and community for HYROX athletes, coaches, gyms and brands</div>
                 <div class="tech-stack">Tech Stack: React Native, Expo, TypeScript, Supabase (Postgres + Auth + Storage + Edge Functions + RLS), OpenAI GPT-4.1, RevenueCat, TanStack Query, Zustand, EAS</div>
                 <ul>
-                    <li>Built solo and shipped to the App Store: athletes log a session in three taps, generate AI workouts scaled to their HYROX division, and train with their gym or coach - about 280 commits over roughly six months</li>
+                    <li>AI engineer and sole owner, from user problem to App Store release: athletes log a session in three taps, generate AI workouts scaled to their HYROX division, and train with their gym or coach - about 280 commits over roughly six months</li>
+                    <li>Grounded AI workout generation: the model can only pick from the app's own exercise library, with output constrained by training methodology, division loads and race-pace goals, so it cannot invent exercises; it runs in a Supabase Edge Function so keys stay server-side</li>
+                    <li>AI tools for coaches: a generator that drafts personalized workouts for their athletes and plans classes across a training cycle, which the coach can edit before assigning</li>
+                    <li>Domain grounding: transcribed official HYROX training PDFs against a written format catalog and rubric, with fidelity reports showing ~57 of 60 Pro sessions already mapped to built formats and gaps flagged before ingesting</li>
                     <li>One codebase, four roles (athlete, coach, gym, brand): tab structure and permissions are driven by a single profile model, with admin approval for coaches, gyms and brands that lets them into the app in a limited pending state instead of blocking sign-up</li>
                     <li>Workout engine: manual builder, AI generation and coach assignment all produce one workout object, and a runtime plays each format as prescribed (for-time, circuit, AMRAP, intervals, timed rotations, to-failure, power-quality)</li>
-                    <li>AI generation runs in a Supabase Edge Function so keys stay server-side; the model is only given valid exercise slugs from the app-managed library, with output constrained by training methodology, division loads and race-pace goals, so it cannot invent exercises</li>
-                    <li>Fidelity process: transcribed official HYROX training PDFs against a written format catalog and rubric, with fidelity reports showing ~57 of 60 Pro sessions already mapped to built formats and gaps flagged before ingesting</li>
                     <li>Decision and trade-off: direct-to-Supabase with RLS and no custom backend - one person can run it, at the cost of putting business logic in Edge Functions and database RPCs, so those had to be tested and reviewed more carefully</li>
                     <li>Hard problems solved: feed stuck on a spinner after the app sat in the background (fixed with request timeouts and a foreground auth refresh), a sign-out push-token leak, and permanent account deletion that revokes the Sign in with Apple token, as the App Store requires</li>
                     <li>Production setup: RevenueCat subscriptions with a webhook Edge Function, push notification functions, block / report moderation, Jest tests and E2E flows</li>
@@ -464,9 +465,46 @@
             </div>
             <div class="item">
                 <div class="item-header">
+                    <div class="item-title">FieldBolt - Field Service Management Platform (FSM)</div>
+                </div>
+                <div class="item-subtitle"><a href="https://www.fieldbolt.com/" target="_blank">www.fieldbolt.com</a> - forward deployed on contract: scheduling, jobs, leads and dispatch for field service companies</div>
+                <div class="tech-stack">Tech Stack: Next.js 15, React 19, TypeScript, Tailwind, shadcn/ui, Node.js, Express, MongoDB (Mongoose), Socket.io, Twilio Voice + SMS, Google Sheets API, Resend, Railway</div>
+                <ul>
+                    <li>Forward deployed role: sole developer working directly with the client, turning their feedback and day-to-day workflow into shipped features, from login screen to production handoff - about 2,500 commits over roughly 18 months, with 57 pages and around 320 API endpoints</li>
+                    <li>Covers the daily workflow of a service business: job scheduling and calendar, lead management with lead-to-job conversion, technician dispatch and confirmation by SMS, payments and commission plans, and performance reports with PDF and CSV export</li>
+                    <li>In-app phone system on Twilio Voice: browser calling, incoming-call popup, click-to-call from jobs and leads, and call history logged to the job timeline, with short-lived voice tokens and webhook signature validation</li>
+                    <li>Real-time messaging between dispatchers, technicians and clients over Socket.io and SMS, with unread counts kept in sync</li>
+                    <li>Google Sheets lead sync: pulls leads in on a timer and maps each provider's service names to the client's own job types</li>
+                    <li>Access control: multi-tenant data scoping, granular staff permissions, two-factor login, per-user IP allowlists, and sessions that end when a password changes</li>
+                </ul>
+                <div class="outcome">Outcome: Live in production and used daily by field service teams, handed over with full architecture documentation.</div>
+            </div>
+            <div class="item">
+                <div class="item-header">
+                    <div class="item-title">AI Video Editing App - Confidential Client (iOS, in beta)</div>
+                </div>
+                <div class="item-subtitle">Forward deployed AI engineering on contract: an iOS app where AI finds faces and private details in a video, hides them, and lets the user edit the result</div>
+                <div class="tech-stack">Tech Stack: React Native, Expo, TypeScript, Swift (AVFoundation, Core Image, Vision), SwiftUI components via Expo UI, StoreKit in-app purchases, Zustand, Sentry, Python and OpenCV for the vision pipeline; first version on Next.js + Capacitor</div>
+                <ul>
+                    <li>Forward deployed role: worked directly with the client's founder, turning their feedback and specs into shipped features, with regular progress reports and builds they could test on their own phone</li>
+                    <li>AI integration: replaced the prototype's simulated AI with the client's real computer vision service, then rebuilt the web-based app in React Native with native iOS controls</li>
+                    <li>AI pipeline work in Python: built per-object tracking so hidden areas stay covered when the model briefly loses them, delivered as a tested package for the client to review</li>
+                    <li>Model evaluation: compared two model versions on the same test videos, measured coverage and false detections frame by frame, and separated problems code could fix from ones that needed more training data</li>
+                    <li>Human-in-the-loop review: when the AI is unsure, the user confirms its suggestion or draws the area it missed before the video is finalized</li>
+                    <li>Tap-to-select and face selection: the user taps anything in the frame and the AI outlines it, or saves faces and chooses who to hide - everyone, one person, or everyone except one person</li>
+                    <li>Decision and trade-off: chose near-instant on-device tracking, in a custom Swift module on Apple's Vision framework, over a more precise server model that took minutes per run</li>
+                    <li>Reliable long-running AI jobs: direct-to-storage uploads, progress polling with backoff, and renders that pick up where they left off after the app is closed</li>
+                    <li>Hard problem solved: every new iPhone recording failed to process; traced it to the phone's default 10-bit HDR format and converted videos to standard 1080p before upload</li>
+                    <li>Built the in-app video editor: a timeline with trimming, text and image overlays, and a Swift video compositor that exports everything into the final file</li>
+                    <li>Production setup: server-verified in-app subscriptions and purchases, Sentry crash reporting, scripted TestFlight builds, and Playwright end-to-end tests on the first version</li>
+                </ul>
+                <div class="outcome">Outcome: Took the product from an early prototype to a working iOS beta on TestFlight, running on real AI results.</div>
+            </div>
+            <div class="item">
+                <div class="item-header">
                     <div class="item-title">Retainly Outbound - Multi-Tenant AI Cold-Email Lead Engine</div>
                 </div>
-                <div class="item-subtitle"><a href="https://outbound.retainlypro.com/" target="_blank">outbound.retainlypro.com</a> (white-label client portal: <a href="https://lead.retainlypro.com/" target="_blank">lead.retainlypro.com</a>)</div>
+                <div class="item-subtitle"><a href="https://outbound.retainlypro.com/" target="_blank">outbound.retainlypro.com</a> (white-label client portal: <a href="https://lead.retainlypro.com/" target="_blank">lead.retainlypro.com</a>) - forward deployed AI engineering on contract</div>
                 <div class="tech-stack">Tech Stack: Next.js, Claude API, Apify, Supabase (Postgres + Edge Functions + pg_cron + RLS), Smartlead.ai, Railway, Cloudflare</div>
                 <ul>
                     <li>Built an end-to-end, unattended cold-email sales machine that turns a raw business niche + city into booked calls: scrape &rarr; enrich &rarr; verify &rarr; score &rarr; AI-generate a personalized audit page &rarr; push to an email campaign</li>
@@ -494,7 +532,7 @@
                 <div class="item-header">
                     <div class="item-title">Retainly GHL Bridge - OAuth Wrapper for GoHighLevel MCP Connector</div>
                 </div>
-                <div class="item-subtitle">retainly-ghl-bridge (Railway-deployed)</div>
+                <div class="item-subtitle">retainly-ghl-bridge (Railway-deployed) - forward deployed AI integration on contract</div>
                 <div class="tech-stack">Tech Stack: TypeScript, Node.js 20, Hono, jose (JWT/JOSE), Docker, Railway, MCP, OAuth 2.1</div>
                 <ul>
                     <li>Built a single-tenant remote MCP bridge that wraps GoHighLevel's bearer-token MCP server behind a full OAuth flow, so it can be added to Claude.ai (web, iPhone, Desktop) as a custom connector by pasting one URL</li>
@@ -547,31 +585,31 @@
             <h2>Skills</h2>
             <div class="skills-category">
                 <div class="skills-category-title">AI-Native Development (Primary Workflow):</div>
-                <div class="skills-list">Claude Code, MCP servers (Figma, Supabase, custom), Skills, slash commands, subagents and hooks, CLAUDE.md context engineering, spec-driven development, Claude API, OpenAI API, RAG, knowledge-base grounding, prompt engineering, tool calling, agent orchestration, AI cost control (model tiering, prompt caching, token caps, usage tracking)</div>
+                <div class="skills-list">Claude Code, MCP servers (Figma, Supabase, custom), Skills, slash commands, subagents and hooks, CLAUDE.md context engineering, spec-driven development, Claude API, OpenAI API, RAG, knowledge-base grounding, prompt engineering, tool calling, agent orchestration, human-in-the-loop AI, model evaluation, computer vision (OpenCV, Apple Vision), AI cost control (model tiering, prompt caching, token caps, usage tracking)</div>
             </div>
             <div class="skills-category">
                 <div class="skills-category-title">Mobile:</div>
-                <div class="skills-list">React Native, Expo, Expo Router, EAS Build and TestFlight, RevenueCat, Sentry, Zustand, TanStack Query, Sign in with Apple, push notifications</div>
+                <div class="skills-list">React Native, Expo, Expo Router, Swift native modules (AVFoundation, Vision), Capacitor, EAS Build and TestFlight, RevenueCat, StoreKit in-app purchases, Sentry, Zustand, TanStack Query, Sign in with Apple, push notifications</div>
             </div>
             <div class="skills-category">
                 <div class="skills-category-title">Backend, Data & Security:</div>
-                <div class="skills-list">Supabase (Postgres, Auth, Storage, Realtime, Edge Functions, pg_cron), Row Level Security, SQL migrations, OAuth 2.1 / PKCE, JWT (jose), Zod, Hono, Node.js, Express.js, FastAPI, Flask, Django, Django REST, SQLAlchemy, PostgreSQL, SQLite, MongoDB</div>
+                <div class="skills-list">Supabase (Postgres, Auth, Storage, Realtime, Edge Functions, pg_cron), Row Level Security, SQL migrations, OAuth 2.1 / PKCE, JWT (jose), Zod, Hono, Node.js, Express.js, FastAPI, Flask, Django, Django REST, SQLAlchemy, PostgreSQL, SQLite, MongoDB (Mongoose), Socket.io, multi-tenant access control</div>
             </div>
             <div class="skills-category">
                 <div class="skills-category-title">Web:</div>
-                <div class="skills-list">Next.js, React, TypeScript, JavaScript, HTML, CSS, Sass, Tailwind, Bootstrap, htmx, PWA</div>
+                <div class="skills-list">Next.js, React, TypeScript, JavaScript, HTML, CSS, Sass, Tailwind, shadcn/ui, Bootstrap, htmx, PWA</div>
             </div>
             <div class="skills-category">
                 <div class="skills-category-title">Languages:</div>
-                <div class="skills-list">TypeScript, Python, JavaScript, PHP, SQL</div>
+                <div class="skills-list">TypeScript, Python, JavaScript, Swift, PHP, SQL</div>
             </div>
             <div class="skills-category">
                 <div class="skills-category-title">Testing:</div>
-                <div class="skills-list">Jest, E2E flows, Pytest, TestComplete, AI-assisted test generation</div>
+                <div class="skills-list">Jest, Playwright, E2E flows, Pytest, TestComplete, AI-assisted test generation</div>
             </div>
             <div class="skills-category">
                 <div class="skills-category-title">Automation & API Integration:</div>
-                <div class="skills-list">n8n, Make.com, Apify, GoHighLevel, ManyChat, Smartlead, MYOB, Pipedrive, VoIP, Twilio, Firebase, Twitter API</div>
+                <div class="skills-list">n8n, Make.com, Apify, GoHighLevel, ManyChat, Smartlead, MYOB, Pipedrive, VoIP, Twilio (Voice, SMS), Google Sheets API, Resend, Firebase, Twitter API</div>
             </div>
             <div class="skills-category">
                 <div class="skills-category-title">Cloud & DevOps:</div>
