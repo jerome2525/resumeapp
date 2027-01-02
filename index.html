@@ -481,27 +481,6 @@
             </div>
             <div class="item">
                 <div class="item-header">
-                    <div class="item-title">AI Video Editing App - Confidential Client (iOS, in beta)</div>
-                </div>
-                <div class="item-subtitle">Forward deployed AI engineering on contract: an iOS app where AI finds faces and private details in a video, hides them, and lets the user edit the result</div>
-                <div class="tech-stack">Tech Stack: React Native, Expo, TypeScript, Swift (AVFoundation, Core Image, Vision), SwiftUI components via Expo UI, StoreKit in-app purchases, Zustand, Sentry, Python and OpenCV for the vision pipeline; first version on Next.js + Capacitor</div>
-                <ul>
-                    <li>Forward deployed role: worked directly with the client's founder, turning their feedback and specs into shipped features, with regular progress reports and builds they could test on their own phone</li>
-                    <li>AI integration: replaced the prototype's simulated AI with the client's real computer vision service, then rebuilt the web-based app in React Native with native iOS controls</li>
-                    <li>AI pipeline work in Python: built per-object tracking so hidden areas stay covered when the model briefly loses them, delivered as a tested package for the client to review</li>
-                    <li>Model evaluation: compared two model versions on the same test videos, measured coverage and false detections frame by frame, and separated problems code could fix from ones that needed more training data</li>
-                    <li>Human-in-the-loop review: when the AI is unsure, the user confirms its suggestion or draws the area it missed before the video is finalized</li>
-                    <li>Tap-to-select and face selection: the user taps anything in the frame and the AI outlines it, or saves faces and chooses who to hide - everyone, one person, or everyone except one person</li>
-                    <li>Decision and trade-off: chose near-instant on-device tracking, in a custom Swift module on Apple's Vision framework, over a more precise server model that took minutes per run</li>
-                    <li>Reliable long-running AI jobs: direct-to-storage uploads, progress polling with backoff, and renders that pick up where they left off after the app is closed</li>
-                    <li>Hard problem solved: every new iPhone recording failed to process; traced it to the phone's default 10-bit HDR format and converted videos to standard 1080p before upload</li>
-                    <li>Built the in-app video editor: a timeline with trimming, text and image overlays, and a Swift video compositor that exports everything into the final file</li>
-                    <li>Production setup: server-verified in-app subscriptions and purchases, Sentry crash reporting, scripted TestFlight builds, and Playwright end-to-end tests on the first version</li>
-                </ul>
-                <div class="outcome">Outcome: Took the product from an early prototype to a working iOS beta on TestFlight, running on real AI results.</div>
-            </div>
-            <div class="item">
-                <div class="item-header">
                     <div class="item-title">Retainly Outbound - Multi-Tenant AI Cold-Email Lead Engine</div>
                 </div>
                 <div class="item-subtitle"><a href="https://outbound.retainlypro.com/" target="_blank">outbound.retainlypro.com</a> (white-label client portal: <a href="https://lead.retainlypro.com/" target="_blank">lead.retainlypro.com</a>) - forward deployed AI engineering on contract</div>
@@ -556,6 +535,28 @@
                     <li>Architected the messaging tools around ManyChat's real-world constraints - 24-hour messaging windows, HUMAN_AGENT tagging, and per-channel rules for Instagram, Messenger, WhatsApp, and SMS - so Claude never attempts a send the platform would reject</li>
                 </ul>
                 <div class="outcome">Outcome: Shipped a production, Dockerized MCP bridge on Railway that turns ManyChat into a conversational tool any team member can use through Claude - replacing manual dashboard work with plain-language requests.</div>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <div class="item-title">AI Video Editing App - Confidential Client (iOS, in beta)</div>
+                </div>
+                <div class="item-subtitle">Forward deployed AI engineering on contract: an iOS app where AI finds faces and private details in a video, hides them, and lets the user edit the result</div>
+                <div class="tech-stack">Tech Stack: React Native, Expo, TypeScript, Swift (AVFoundation, Core Image, Vision), SwiftUI components via Expo UI, StoreKit in-app purchases, Zustand, Sentry, Python and OpenCV for the vision pipeline; first version on Next.js + Capacitor</div>
+                <ul>
+                    <li>Forward deployed role: worked directly with the client's founder, turning their feedback and specs into shipped features, with regular progress reports and builds they could test on their own phone</li>
+                    <li>AI integration: replaced the prototype's simulated AI with the client's real computer vision service, then rebuilt the web-based app in React Native with native iOS controls</li>
+                    <li>AI pipeline work in Python: built per-object tracking so hidden areas stay covered when the model briefly loses them, delivered as a tested package for the client to review</li>
+                    <li>Model evaluation: compared two model versions on the same test videos, measured coverage and false detections frame by frame, and separated problems code could fix from ones that needed more training data</li>
+                    <li>Human-in-the-loop review: when the AI is unsure, the user confirms its suggestion or draws the area it missed before the video is finalized</li>
+                    <li>Tap-to-select and face selection: the user taps anything in the frame and the AI outlines it, or saves faces and chooses who to hide - everyone, one person, or everyone except one person</li>
+                    <li>Decision and trade-off: chose near-instant on-device tracking, in a custom Swift module on Apple's Vision framework, over a more precise server model that took minutes per run</li>
+                    <li>Reliable long-running AI jobs: direct-to-storage uploads, progress polling with backoff, and renders that pick up where they left off after the app is closed</li>
+                    <li>Hard problem solved: every new iPhone recording failed to process; traced it to the phone's default 10-bit HDR format and converted videos to standard 1080p before upload</li>
+                    <li>Built the in-app video editor: a timeline with trimming, text and image overlays, and a Swift video compositor that exports everything into the final file</li>
+                    <li>Production setup: server-verified in-app subscriptions and purchases, Sentry crash reporting, scripted TestFlight builds, and Playwright end-to-end tests on the first version</li>
+                </ul>
+                <div class="outcome">Outcome: Took the product from an early prototype to a working iOS beta on TestFlight, running on real AI results.</div>
             </div>
 
             <div class="item">
